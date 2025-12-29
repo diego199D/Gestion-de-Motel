@@ -11,4 +11,8 @@ class Servicio extends Model
         'precio',
         'fecha_pagado'
     ];
+    protected $casts = [
+        'fecha_pagado' => 'date',
+    ];
 }
+ 

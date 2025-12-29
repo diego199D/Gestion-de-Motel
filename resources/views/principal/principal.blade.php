@@ -50,7 +50,7 @@
             </div>
             <div class="pestanas_unidad {{ request()->routeIs('reporte.index') ? 'activa' : '' }}">
                 <span class="material-symbols-outlined">analytics</span>
-                <a href="{{route('reporte.index')}}"><h4>REPORTES</h4></a>
+                <a href="{{route('reporte')}}"><h4>REPORTES</h4></a>
             </div>
         </div>
     </div>

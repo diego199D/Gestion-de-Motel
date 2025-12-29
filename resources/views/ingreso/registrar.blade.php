@@ -14,7 +14,7 @@
 
                 <div class="formulario-fila">
                     <label>Pieza: </label>
-                    <input type="number" name="pieza">
+                    <input type="number" name="pieza" required>
                 </div>                
 
                 <div class="formulario-fila">
@@ -29,7 +29,7 @@
 
                 <div class="formulario-fila">
                     <label>Precio: </label>
-                    <input type="number" name="precio" autocomplete="off">
+                    <input type="number" name="precio" autocomplete="off" required>
                 </div>
 
                 <div class="formulario-fila">
@@ -53,7 +53,7 @@
                         <th>Acciones</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody> 
                     @foreach($planillasHoy as $planilla)
                         <tr>                        
                             <td>{{$planilla->pieza}}</td>  
@@ -62,8 +62,14 @@
                             <td>{{$planilla->ac}}</td>
                             <td>{{$planilla->precio}}</td>
                             <td>
-                                <button>editar</button>
-                                <button>eliminar</button>
+                                <div class="caja-botones">
+                                    <a href="{{route('planilla.editar', $planilla)}}" class="boton-editar">Editar</a>
+                                    <form action="{{route('planilla.delete', $planilla)}}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" onClick="return confirm('Seguro que desea borrar?')" class="boton-eliminar">Eliminar</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @endforeach

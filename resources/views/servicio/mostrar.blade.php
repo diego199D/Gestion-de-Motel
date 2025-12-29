@@ -5,7 +5,7 @@
     <div class="body">
         <h1>Servicios pagados</h1>
         <div class="formulario">
-            <form action="">
+            <form action="{{route('servicio.buscar')}}" method="GET">
                 <div class="formulario-fila">
                     <label>Mes: </label>
                     <input type="month" name="mes">
@@ -13,10 +13,10 @@
                 <input type="submit" value="Consultar" class="boton-subir">
             </form>
         </div>
-
+ 
         <div class="tabla-mostrar">
             <table>
-                <thead>
+                <thead> 
                     <tr>
                         <th>Servicio</th>
                         <th>Precio</th>
@@ -25,17 +25,26 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>agua</td>
-                        <td>335</td>
-                        <td>15/01/2024</td>
-                        <td>
-                            <button>editar</button>
-                            <button>eliminar</button>
-                        </td>
-                    </tr>
+                    @foreach($servicioMes as $servicio)
+                        <tr>
+                            <td>{{$servicio->nombre}}</td>
+                            <td>{{$servicio->precio}}</td>
+                            <td>{{$servicio->fecha_pagado->format('Y-m-d')}}</td>
+                            <td>
+                                <div class="caja-botones">
+                                    <a href="{{route('servicio.editar', $servicio)}}" class="boton-editar">Editar</a>
+                                    <form action="{{route('servicio.delete', $servicio)}}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit", onClick=" return confirm('Seguro que desea eliminar?')" class="boton-eliminar">Eliminar</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
                 <tbody>
             </table>
         </div>
+        <h4>Total: {{$servicioTotal}}</h4>
     </div>
 @endsection

@@ -5,7 +5,8 @@
     <div class="body">
         <h1>Ingresar Servicios</h1>
         <div class="formulario">
-            <form action="">
+            <form action="{{route('servicio.store')}}" method="POST">
+                @csrf
                 <div class="formulario-fila">
                     <label>Fecha: </label>
                     <input type="date" name="fecha">
@@ -13,16 +14,17 @@
 
                 <div class="formulario-fila">
                     <label>tipo: </label>
-                    <select name="tipo">
+                    <select name="nombre">
+                        <option value="" selected disabled>Seleccione uno</option>
                         <option value="agua">Agua</option>
                         <option value="luz">Luz</option>
                         <option value="internet">Internet</option>
                     </select>
-                </div>
+                </div> 
 
                 <div class="formulario-fila">
                     <label>Precio: </label>
-                    <input type="number" name="precio" autocomplete="off">
+                    <input type="number" name="precio" autocomplete="off" required>
                 </div>
                 
                 <input type="submit" value="Subir" class="boton-subir">
@@ -40,15 +42,23 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>agua</td>
-                        <td>335</td>
-                        <td>15/01/2024</td>
-                        <td>
-                            <button>editar</button>
-                            <button>eliminar</button>
-                        </td>
-                    </tr>
+                    @foreach($serviciosHoy as $servicio)
+                        <tr>
+                            <td>{{$servicio->nombre}}</td>
+                            <td>{{$servicio->precio}}</td>
+                            <td>{{$servicio->fecha_pagado->format('Y-m-d')}}</td>
+                            <td>
+                                <div class="caja-botones">
+                                    <a href="{{route('servicio.editar', $servicio)}}" class="boton-editar">Editar</a>
+                                    <form action="{{route('servicio.delete', $servicio)}}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit", onClick=" return confirm('Seguro que desea eliminar?')" class="boton-eliminar">Eliminar</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
                 <tbody>
             </table>
         </div>

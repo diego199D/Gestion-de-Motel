@@ -7,6 +7,7 @@
     --color-verde: #CCE8C9;
     --color-celeste: #CCE4F7;
     --color-naranja: #FBD0AF;
+    --color-gris: rgb(58, 58, 58);
     --color-morado: rgb(231, 161, 248);
     --color-selector:rgb(0, 103, 163);
     --color-boton-comun: #4e62a3;
@@ -178,6 +179,39 @@ input::-webkit-inner-spin-button {
     display: none;
 }
 
+.boton-editar{
+    text-decoration: none;
+    color: var(--color-gris);
+    background-color: var(--color-amarillo);
+    padding: 1px 8px;
+    border-radius: 5px;
+    margin-right: 5px;
+    font-size: 14px;
+}
+.boton-editar:hover{
+    background-color: rgb(161, 172, 102);
+    color: var(--color-primario-texto);
+}
+
+.boton-eliminar{
+    background-color: var(--color-naranja);
+    border: none;
+    color: var(--color-gris);
+    padding: 2px 5px;
+    border-radius: 5px;
+}
+.boton-eliminar:hover{
+    background-color: rgb(255, 135, 135);
+    color: var(--color-primario-texto);
+    cursor: pointer;
+}
+
+.caja-botones{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
 /* para el estilo responsivo--------------------------------------------------------------------- */
 @media (max-width: 900px) {
     .sidebar {
